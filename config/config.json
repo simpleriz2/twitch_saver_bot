@@ -1,0 +1,31 @@
+{
+    "video":
+    {
+        "path": "videos/",
+        "original": "original",
+        "recode": "recode",
+        "recode_video": false,
+        "fragment": "[id]_output",
+        "frament_duration": 10,
+        "use_gpu": false
+    },
+    "bot":
+    {
+        "api_key": 123545,
+        "api_hash": "your_hash",
+        "session_name": "my_account",
+        "command":
+        {
+            "download_command": "/download",
+            "channel": "main_channde_for_videos",
+            "hidden_channel" : "hidden_channel_for_videos"
+        },
+        "messages": {
+            "video_description": "Title: $name\nDate of stram: $date\nCategory: $category\nDuration: $duration",
+            "start_handle": "Start handle.",
+            "download_error": "download error",
+            "parse_error": "parse error",
+            "upload_error": "upload error"
+        }
+    }
+}
