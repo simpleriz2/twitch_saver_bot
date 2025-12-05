@@ -1,38 +1,27 @@
 from telethon import TelegramClient, events
 import asyncio
-from telegram_interface.tg_fast_upload import send_files
-
-def start_bot(config, context_fabirc, video_handler):
-    client = TelegramClient(config['bot']['session_name'], config['bot']['api_key'], config['bot']['api_hash'])
-
-    channel = config['bot']['command']['channel']
-    hidden_channel = config['bot']['command']['hidden_channel']
+from telegram_interface.tg_fast_upload import send_files        
     
-    @client.on(events.NewMessage(chats=[channel]))
-    async def handler(event):
-        cmd = event.text.split(' ')
-        if cmd[0] == config['bot']['command']['download_command']:
-            if(len(cmd) != 2):
-                return
-            url = cmd[1]
-            await client.send_message(channel, config['bot']['messages']['start_handle'])
-            
-            context = context_fabirc.create_context()
-            context.set_video(config,url)
-            
-            info = video_handler(config,context)
-            if info["status"] == "error":
-                await client.send_message(channel, config['bot']['messages'][info["error"]])
-                return
-            
-            await send_files(client, channel, hidden_channel, context.frament_paths(config), msg = context.video_context.description)
-                
-            
-    async def main():
-        await client.start()
-        await client.run_until_disconnected()
+class bot:
+    commands = []
+    def __init__(self,config,context_fabric = None):
+        self.context_fabric = context_fabric
+        self.client = TelegramClient(config['bot']['session_name'], config['secrets']['api_key'], config['secrets']['api_hash'])
+        self.channel = config['bot']['command']['channel']
+        self.hidden_channel = config['bot']['command']['hidden_channel']
 
-
-    asyncio.run(main())
+        @self.client.on(events.NewMessage)
+        async def handler(event):
+            cmd = event.text.split(' ')
+            for command in self.commands:
+                if command.check_syntax(cmd):
+                   await command.invoke(event = event,config = config,cmd = cmd,bot = self)
+                   return 
     
+    async def start(self):
+        await self.client.start()
+        await self.client.run_until_disconnected()
+        
+    def add_command(self,command):
+        self.commands.append(command)
 

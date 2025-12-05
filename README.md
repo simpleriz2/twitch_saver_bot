@@ -6,11 +6,14 @@ Twitch Saver Bot is a Telegram bot that automatically downloads videos from Twit
 
 ### Telegram
 Telethon
+
 FastTelethonhelper
 
 ### Video processing
 ffmpeg 
+
 yt_dlp
+
 
 ## Installation
 Get your official api_id and api_hash for your Telegram account: Telegram API and put them into config.py.

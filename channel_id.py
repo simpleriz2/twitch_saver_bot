@@ -4,9 +4,9 @@ import random
 from config.config import get_config
 
 config = get_config()
-# ==== Твои данные ====
-api_id = config['bot']['api_key']
-api_hash = config['bot']['api_hash']
+
+api_id = config['secrets']['api_key']
+api_hash = config['secrets']['api_hash']
 
 client = TelegramClient(config['bot']['session_name'], api_id, api_hash)
 

@@ -3,22 +3,20 @@
     {
         "path": "videos/",
         "original": "original",
+        "preview_postfix": "_preview",
         "recode": "recode",
         "recode_video": false,
-        "fragment": "[id]_output",
-        "frament_duration": 10,
-        "use_gpu": false
+        "fragment": "$id_output",
+        "frament_duration": 10
     },
     "bot":
     {
-        "api_key": 123545,
-        "api_hash": "your_hash",
         "session_name": "my_account",
         "command":
         {
             "download_command": "/download",
-            "channel": "main_channde_for_videos",
-            "hidden_channel" : "hidden_channel_for_videos"
+            "channel": -1003398484244,
+            "hidden_channel" : -5082654732
         },
         "messages": {
             "video_description": "Title: $name\nDate of stram: $date\nCategory: $category\nDuration: $duration",
@@ -27,5 +25,13 @@
             "parse_error": "parse error",
             "upload_error": "upload error"
         }
+    },
+    "logger": {
+        "log_template": "[$time][$level] $message",
+        "log_name": "log.txt"
+    },
+    "experimental": {
+        "use_gpu": false,
+        "use_auto_config_updating": true
     }
 }
